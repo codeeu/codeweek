@@ -2,12 +2,12 @@
 
 namespace App\Http\Requests;
 
+use App\Event;
 use App\Rules\NotReservedEmailDomain;
 use App\Rules\NotSecurityProbeContent;
 use App\Rules\validAudience;
 use App\Rules\validTheme;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\Lang;
 use Illuminate\Validation\Rule;
 
 class EventRequest extends FormRequest
@@ -25,8 +25,6 @@ class EventRequest extends FormRequest
      */
     public function rules(): array
     {
-        //dd(Lang::get('base.languages'));
-        //$languages = array_keys(Lang::get('base.languages'));
         $languages = config('app.locales');
 
         return [
@@ -58,9 +56,32 @@ class EventRequest extends FormRequest
     {
         $language = $this->input('language');
         if (is_string($language)) {
-            $parts = array_values(array_filter(array_map('trim', explode(',', $language))));
-            $this->merge(['language' => $parts]);
+            $language = array_values(array_filter(array_map('trim', explode(',', $language))));
         }
+
+        if (! is_array($language)) {
+            return;
+        }
+
+        // The form used to offer Swedish twice (`se` and `sv`). `se` is not a
+        // site locale, so choosing that chip failed validation and the form
+        // bounced back to the address step.
+        $language = collect($language)
+            ->map(function ($code) {
+                if (! is_string($code)) {
+                    return null;
+                }
+
+                $normalized = Event::normalizeLanguageCode($code);
+
+                return $normalized ?? trim($code);
+            })
+            ->filter(fn ($code) => is_string($code) && $code !== '')
+            ->unique()
+            ->values()
+            ->all();
+
+        $this->merge(['language' => $language]);
     }
 
     public function messages(): array

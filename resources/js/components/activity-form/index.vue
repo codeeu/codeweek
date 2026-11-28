@@ -342,6 +342,18 @@ export default {
     const handleGoMapPage = () => (window.location.href = '/events');
     const handleReloadPage = () => window.location.reload();
 
+    const stepForSaveErrors = (responseErrors) => {
+      const keys = Object.keys(responseErrors || {});
+      const matches = (fields) => keys.some((key) => fields.some((field) => key === field || key.startsWith(`${field}.`)));
+      if (matches(['organizer', 'organizer_type', 'language', 'country_iso', 'event_url', 'user_email', 'contact_person', 'privacy'])) {
+        return 3;
+      }
+      if (matches(['audience', 'participants_count', 'males_count', 'females_count', 'other_count', 'ages', 'is_extracurricular_event', 'is_standard_school_curriculum', 'picture', 'leading_teacher_tag'])) {
+        return 2;
+      }
+      return 1;
+    };
+
     const handleSubmit = async () => {
       errors.value = {};
 
@@ -405,17 +417,24 @@ export default {
         }
         handleMoveStep(4);
       } catch (error) {
-        errors.value = error.response?.data?.errors || {};
-        // Surface non-validation failures (e.g. 500) instead of silently jumping to step 1.
-        if (!error.response?.data?.errors) {
-          errors.value = {
+        const raw = error.response?.data?.errors;
+        // Surface non-validation failures instead of bouncing to the address step.
+        const responseErrors = raw && Object.keys(raw).length
+          ? { ...raw }
+          : {
             title: [
               error.response?.data?.message
-                || 'Something went wrong while saving. Please try again, or clear the address and leave it empty for online activities.',
+                || 'Something went wrong while saving. Please try again.',
             ],
           };
-        }
-        step.value = 1;
+        Object.entries(responseErrors).forEach(([key, messages]) => {
+          const root = key.split('.')[0];
+          if (root !== key && Array.isArray(messages)) {
+            responseErrors[root] = [...(responseErrors[root] || []), ...messages];
+          }
+        });
+        errors.value = responseErrors;
+        step.value = stepForSaveErrors(responseErrors);
       }
       finally {
         isSubmitting.value = false;

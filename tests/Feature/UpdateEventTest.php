@@ -54,6 +54,40 @@ final class UpdateEventTest extends TestCase
     }
 
     #[Test]
+    public function updating_without_a_pin_keeps_the_existing_geoposition(): void
+    {
+        $this->seed('RolesAndPermissionsSeeder');
+        $this->signIn();
+
+        $event = \App\Event::factory()->make();
+        \App\Audience::factory()->count(3)->create();
+        \App\Theme::factory()->count(3)->create();
+
+        $event->theme = '1';
+        $event->tags = 'tag:foo,tag:bar';
+        $event->audience = '2, 3';
+        $event->privacy = true;
+        $event->geoposition = '55.7304,13.2436';
+
+        $this->post('/events', $event->toArray());
+
+        $event = Event::where('title', $event->title)->first();
+        $event->title = 'Changed';
+        $event->description = 'Changed description.';
+        $event->theme = '1';
+        $event->audience = '2, 3';
+        $event->tags = 'tag:foo';
+        $event->privacy = true;
+        $event->geoposition = null;
+
+        $this->patch('/events/'.$event->id, $event->toArray());
+
+        $fresh = $event->fresh();
+        $this->assertSame('Changed', $fresh->title);
+        $this->assertSame('55.7304,13.2436', $fresh->geoposition);
+    }
+
+    #[Test]
     public function event_can_be_updated_by_its_owner_when_approved(): void
     {
 

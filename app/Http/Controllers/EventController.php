@@ -12,7 +12,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
 use Illuminate\Http\JsonResponse;
@@ -56,7 +55,7 @@ class EventController extends Controller
         // Redirect to locations chooser only when the user has stored locations
         $countries = \App\Country::all()->sortBy('name');
 
-        $languages = Arr::sort(Lang::get('base.languages'));
+        $languages = Event::activityLanguageOptions();
 
         $leading_teachers = $this->getLeadingTeachersTagsArray();
         $hasLocations = auth()->user()->locations()->exists();
@@ -162,7 +161,7 @@ class EventController extends Controller
             ? 'en'
             : $event->language;
 
-        $languages = Arr::sort(Lang::get('base.languages'));
+        $languages = Event::activityLanguageOptions();
 
         $leading_teachers = $this->getLeadingTeachersTagsArray();
 

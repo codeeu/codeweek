@@ -14,6 +14,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
@@ -187,11 +189,27 @@ class Event extends Model
             'tur' => 'tr',
             'ell' => 'el',
             'gre' => 'el',
+            // Country code that the language list also exposes as "Swedish".
+            'se' => 'sv',
         ];
 
         $code = $aliases[$code] ?? $code;
 
         return trans()->has('base.languages.'.$code) ? $code : null;
+    }
+
+    /**
+     * Languages the activity form may offer. Matches EventRequest, which only
+     * accepts site locales. `se` is omitted because it duplicates Swedish (`sv`).
+     *
+     * @return array<string, string>
+     */
+    public static function activityLanguageOptions(): array
+    {
+        $allowed = array_flip(config('app.locales'));
+        $labels = array_intersect_key(Lang::get('base.languages'), $allowed);
+
+        return Arr::sort($labels);
     }
 
     public function getUrlAttribute() {
