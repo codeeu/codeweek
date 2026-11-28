@@ -16,7 +16,6 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Support\Facades\Blade;
-use Illuminate\Support\Facades\Lang;
 use App\Services\Support\Gmail\GmailConnector;
 use App\Services\Support\Gmail\GmailOutboundService;
 use App\Services\Support\Gmail\GoogleGmailConnector;
@@ -70,7 +69,7 @@ class AppServiceProvider extends ServiceProvider
                 $view->with('audiences', $audiences);
                 $view->with('activity_types', \App\ActivityType::list());
                 $view->with('countries', \App\Country::translated());
-                $view->with('languages', Arr::sort(Lang::get('base.languages')));
+                $view->with('languages', Event::activityLanguageOptions());
                 $view->with('active_countries', $activeCountries);
                 $view->with('themes', $themes);
             }

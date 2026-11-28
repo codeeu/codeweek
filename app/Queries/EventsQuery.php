@@ -46,14 +46,7 @@ class EventsQuery
 
         // Frontend may send [] / '' when address autocomplete failed to resolve coords
         // (e.g. ArcGIS blank Country for Kosovo). Treat those as missing.
-        $geoposition = $request['geoposition'] ?? null;
-        if (is_array($geoposition)) {
-            $geoposition = implode(',', array_filter($geoposition, static fn ($v) => $v !== null && $v !== ''));
-        }
-        if (! is_string($geoposition) || ! preg_match('/^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/', trim($geoposition))) {
-            $geoposition = '0,0';
-        }
-        $request['geoposition'] = $geoposition;
+        $request['geoposition'] = self::normalizedGeoposition($request['geoposition'] ?? null) ?? '0,0';
 
         [$latitude, $longitude] = array_map('trim', explode(',', $request['geoposition'], 2));
         $request['latitude'] = $latitude;
@@ -108,6 +101,9 @@ class EventsQuery
 
         //dd($event->status);
 
+        $request['geoposition'] = self::normalizedGeoposition($request['geoposition'] ?? null)
+            ?? self::normalizedGeoposition($event->geoposition)
+            ?? '0,0';
         $request['latitude'] = explode(',', $request['geoposition'])[0];
         $request['longitude'] = explode(',', $request['geoposition'])[1];
 
@@ -170,5 +166,22 @@ class EventsQuery
         }
 
         return $query->get();
+    }
+
+    /**
+     * A coordinate pair the events table can store. Anything else (null, [], a
+     * typed address) is missing, not a pin.
+     */
+    private static function normalizedGeoposition(mixed $geoposition): ?string
+    {
+        if (is_array($geoposition)) {
+            $geoposition = implode(',', array_filter($geoposition, static fn ($v) => $v !== null && $v !== ''));
+        }
+
+        if (! is_string($geoposition) || ! preg_match('/^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/', trim($geoposition))) {
+            return null;
+        }
+
+        return trim($geoposition);
     }
 }

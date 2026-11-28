@@ -348,6 +348,72 @@ final class CreateEventTest extends TestCase
         $this->get($event->path())->assertSee('Dutch');
     }
 
+    #[Test]
+    public function swedish_language_alias_can_be_published_for_an_in_person_activity(): void
+    {
+        $this->seed('RolesAndPermissionsSeeder');
+        $this->seed('LeadingTeacherRoleSeeder');
+        $this->signIn();
+        auth()->user()->forceFill(['consent_given_at' => now()])->save();
+
+        $page = $this->get('/add');
+        $page->assertOk();
+        $page->assertSee('&quot;sv&quot;:&quot;Swedish&quot;', false);
+        $page->assertDontSee('&quot;se&quot;:', false);
+
+        \App\Country::factory()->create([
+            'iso' => 'SE',
+            'name' => 'Sweden',
+            'latitude' => 62.1984,
+            'longitude' => 14.8961,
+        ]);
+        \App\Audience::factory()->count(3)->create();
+        \App\Theme::factory()->count(3)->create();
+
+        $event = \App\Event::factory()->make();
+        $event->title = 'First LEGO League Finals 2026';
+        $event->description = 'Scandinavian First LEGO League final in Lund.';
+        $event->theme = '1';
+        $event->audience = '2, 3';
+        $event->privacy = true;
+        $event->language = ['en', 'se', 'da'];
+        $event->activity_type = 'open-in-person';
+        $event->activity_format = 'competition';
+        $event->duration = 'over-4';
+        $event->location = 'The Loop, Rydbergs Torg 11, 224 84, Lund, SWE';
+        $event->geoposition = '55.7304,13.2436';
+        $event->country_iso = 'SE';
+        $event->organizer = 'First LEGO League';
+        $event->organizer_type = 'non profit';
+        $event->ages = '6-9,10-12,13-15,16-18,19-25';
+        $event->participants_count = 1300;
+        $event->males_count = 725;
+        $event->females_count = 575;
+        $event->other_count = null;
+        $event->is_extracurricular_event = false;
+        $event->is_use_resource = false;
+        $event->start_date = '2026-11-27 14:00:00';
+        $event->end_date = '2026-11-28 17:30:00';
+        $event->event_url = 'https://hjernekraft.org/se/skandinavisk-final-2026';
+        $event->contact_person = 'mariann@firstscandinavia.org';
+        $event->user_email = 'info@ecwt.eu';
+
+        $response = $this->postJson('/events', $event->toArray());
+
+        $response->assertCreated();
+
+        $stored = Event::where('title', 'First LEGO League Finals 2026')->first();
+        $this->assertNotNull($stored);
+        $this->assertSame('en,sv,da', $stored->getRawOriginal('language'));
+        $this->assertSame('55.7304,13.2436', $stored->geoposition);
+        $this->assertSame('SE', $stored->country_iso);
+        $this->assertSame('The Loop, Rydbergs Torg 11, 224 84, Lund, SWE', $stored->location);
+
+        $options = Event::activityLanguageOptions();
+        $this->assertArrayHasKey('sv', $options);
+        $this->assertArrayNotHasKey('se', $options);
+    }
+
     public function publishEvent($overrides = [])
     {
         $this->withExceptionHandling()->signIn();
