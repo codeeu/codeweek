@@ -43,4 +43,20 @@ final class BulkEventUploadCacheTest extends TestCase
         $this->assertSame('s3', BulkEventUploadCache::tempDisk('local'));
         $this->assertSame('s3', BulkEventUploadCache::tempDisk('s3'));
     }
+
+    public function test_temp_disk_rejects_glued_env_disk_name(): void
+    {
+        config([
+            'filesystems.bulk_upload_temp_disk' => 'localFACEBOOK_CLIENT_ID=138145760054704',
+            'filesystems.cloud' => 's3',
+            'app.env' => 'production',
+        ]);
+        app()->detectEnvironment(fn () => 'production');
+
+        $this->assertSame('s3', BulkEventUploadCache::tempDisk());
+        $this->assertSame(
+            's3',
+            BulkEventUploadCache::tempDisk('localFACEBOOK_CLIENT_ID=138145760054704')
+        );
+    }
 }

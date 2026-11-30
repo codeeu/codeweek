@@ -27,21 +27,33 @@ final class BulkEventUploadCache
     /**
      * Shared temp disk for validate → import. Never use `local` on deployed apps
      * (Forge may still set BULK_UPLOAD_TEMP_DISK=local from the old example).
+     * Also reject glued .env values like `localFACEBOOK_CLIENT_ID=…`.
      */
     public static function tempDisk(?string $cachedDisk = null): string
     {
         $configured = (string) ($cachedDisk ?: config('filesystems.bulk_upload_temp_disk', 's3'));
         $cloud = (string) config('filesystems.cloud', 's3');
+        $disks = config('filesystems.disks', []);
 
         if (app()->environment('local', 'testing')) {
             return $configured !== '' ? $configured : 'local';
         }
 
-        if ($configured === '' || $configured === 'local') {
-            return $cloud !== '' ? $cloud : 's3';
+        $usable = $configured !== ''
+            && $configured !== 'local'
+            && ! str_contains($configured, '=')
+            && is_array($disks)
+            && array_key_exists($configured, $disks);
+
+        if ($usable) {
+            return $configured;
         }
 
-        return $configured;
+        if ($cloud !== '' && is_array($disks) && array_key_exists($cloud, $disks)) {
+            return $cloud;
+        }
+
+        return 's3';
     }
 
     /**
