@@ -1287,7 +1287,12 @@ return [
                     'participants' => '50',
                     'educators' => '25',
                     'activities' => '4',
-                    'description' => '<p>Innovate4Europe Hackathon: Impact Summary 1. Educational &amp; Competency Impact • Digital Literacy &amp; Technical Skills: 50 students developed hands-on coding and problem-solving abilities by building 10 functional digital prototypes using tools such as App Lab, Thunkable, Scratch, and Canva AI. • Capacity Building for Educators: 21 teachers were equipped with project-based learning methodologies, mentoring strategies, and the Engineering Design Process (EDP), establishing a sustainable network of coding mentors across 10 schools. Link: https://www.innovationlab.mk/codeweek-povik-mentori/ Denmark, Finland, Iceland, Norway &amp; Sweden – ECWT Status: Reporting pending Round 2 reporting from the ECWT hub is still pending. Final project results are therefore not yet presented on this page. Luxembourg – WIDE ANDCO Status: Cancelled due to low number of applications The small grants call in Luxembourg was cancelled due to a low number of applications. Consequently, no projects were selected or implemented under Round 2. Belgium &amp; Netherlands – Digitale Wolven Status: Cancelled The small grants call under the Digitale Wolven hub was cancelled. Consequently, no projects were selected or implemented under Round 2.</p>',
+                    'description' => '<p><strong>Innovate4Europe Hackathon: Impact Summary</strong></p>'
+                        .'<p><strong>1. Educational &amp; Competency Impact</strong></p>'
+                        .'<ul>'
+                        .'<li><strong>Digital Literacy &amp; Technical Skills:</strong> 50 students developed hands-on coding and problem-solving abilities by building 10 functional digital prototypes using tools such as App Lab, Thunkable, Scratch, and Canva AI.</li>'
+                        .'<li><strong>Capacity Building for Educators:</strong> 21 teachers were equipped with project-based learning methodologies, mentoring strategies, and the Engineering Design Process (EDP), establishing a sustainable network of coding mentors across 10 schools.</li>'
+                        .'</ul>',
                     'underserved_focus' => 'Regional/Non-Capital Schools: Schools from outside the capital city (e.g., Vinica, Kavadarci, Tetovo) were included to expand STEM access across different regions of North Macedonia.',
                     'image_folder' => 'Innovate4Europe',
                     'links' => [
@@ -1295,6 +1300,45 @@ return [
                     ],
                 ],
             ],
+        ],
+        [
+            'title' => 'Denmark, Finland, Iceland, Norway & Sweden – ECWT',
+            'hub_status' => 'reporting_pending',
+            'projects_funded' => null,
+            'participants_reached' => null,
+            'educators_engaged' => null,
+            'activities_on_platform' => null,
+            'overview' => '<p>Round 2 reporting from the ECWT hub is still pending. Final project results are therefore not yet presented on this page.</p>',
+            'underserved_focus' => null,
+            'status_message' => '<p>Round 2 reporting from the ECWT hub is still pending. Final project results are therefore not yet presented on this page.</p>',
+            'image_folder' => null,
+            'projects' => [],
+        ],
+        [
+            'title' => 'Luxembourg – WIDE ANDCO',
+            'hub_status' => 'cancelled',
+            'projects_funded' => null,
+            'participants_reached' => null,
+            'educators_engaged' => null,
+            'activities_on_platform' => null,
+            'overview' => '<p>The small grants call in Luxembourg was cancelled due to a low number of applications. Consequently, no projects were selected or implemented under Round 2.</p>',
+            'underserved_focus' => null,
+            'status_message' => '<p>The small grants call in Luxembourg was cancelled due to a low number of applications. Consequently, no projects were selected or implemented under Round 2.</p>',
+            'image_folder' => null,
+            'projects' => [],
+        ],
+        [
+            'title' => 'Belgium & Netherlands – Digitale Wolven',
+            'hub_status' => 'cancelled',
+            'projects_funded' => null,
+            'participants_reached' => null,
+            'educators_engaged' => null,
+            'activities_on_platform' => null,
+            'overview' => '<p>The small grants call under the Digitale Wolven hub was cancelled. Consequently, no projects were selected or implemented under Round 2.</p>',
+            'underserved_focus' => null,
+            'status_message' => '<p>The small grants call under the Digitale Wolven hub was cancelled. Consequently, no projects were selected or implemented under Round 2.</p>',
+            'image_folder' => null,
+            'projects' => [],
         ],
     ],
 ];
