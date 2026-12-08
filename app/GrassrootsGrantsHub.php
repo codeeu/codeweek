@@ -63,7 +63,7 @@ class GrassrootsGrantsHub extends Model
 
     public function isStatusOnly(): bool
     {
-        return in_array($this->hub_status, ['not_launched', 'cancelled'], true);
+        return in_array($this->hub_status, ['not_launched', 'cancelled', 'reporting_pending'], true);
     }
 
     public function statusLabel(): ?string
@@ -71,6 +71,7 @@ class GrassrootsGrantsHub extends Model
         return match ($this->hub_status) {
             'not_launched' => 'Call not launched',
             'cancelled' => 'Cancelled due to low number of applications',
+            'reporting_pending' => 'Reporting pending',
             default => null,
         };
     }

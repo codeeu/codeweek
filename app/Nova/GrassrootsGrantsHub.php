@@ -52,6 +52,7 @@ class GrassrootsGrantsHub extends Resource
                 'active' => 'Active (funded projects)',
                 'not_launched' => 'Call not launched',
                 'cancelled' => 'Cancelled',
+                'reporting_pending' => 'Reporting pending',
             ])->displayUsingLabels(),
             Number::make('Projects funded', 'projects_funded')->nullable()->min(0),
             Number::make('Participants reached', 'participants_reached')->nullable()->min(0),
@@ -61,7 +62,7 @@ class GrassrootsGrantsHub extends Resource
             Text::make('Underserved focus', 'underserved_focus')->nullable(),
             Trix::make('Status message', 'status_message')
                 ->nullable()
-                ->help('Shown for hubs where the call was not launched or was cancelled.'),
+                ->help('Shown for hubs where the call was not launched, cancelled, or reporting is pending.'),
             Text::make('Image folder', 'image_folder')
                 ->nullable()
                 ->help('Relative to public/images/grants/ for reference.'),
