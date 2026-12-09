@@ -53,7 +53,8 @@
 @push('scripts')
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-    <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+    {{-- Pin local UMD build: unpkg latest is v2 ESM and breaks classic script tags (empty map). --}}
+    <script src="{{ asset('js/leaflet.markercluster.js') }}"></script>
 @endpush
 
 @push('scripts')
