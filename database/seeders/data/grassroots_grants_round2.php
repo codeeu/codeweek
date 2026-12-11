@@ -7,11 +7,11 @@ return [
         'hero_subtitle' => 'Round 2 of Grants',
         'hero_image' => '/images/contact-us.png',
         'meta_title' => 'EU Code Week Grants for Grassroots – Round 2',
-        'meta_description' => 'Round 2 supported 68 grassroots projects across 17 hubs, reaching 36,901 young people and engaging 1,421 educators through 430 Code Week activities.',
+        'meta_description' => 'Round 2 supported 70 grassroots projects across 17 hubs plus JA Europe, reaching 38,691 young people and engaging 1,493 educators through 512 Code Week activities in 19 countries.',
         'round_title' => 'Round 2 of Grants',
-        'overview_intro' => '<ul><li><strong>Projects implemented:</strong> 68 projects across 17 hubs</li><li><strong>Countries of implementation:</strong> Albania, Bulgaria, Croatia, Cyprus, France, Germany, Greece, Ireland, Italy, Latvia, Malta, Poland, Romania, Slovakia, Spain, Türkiye, Ukraine (17 countries)</li><li><strong>Total young people reached:</strong> 36,901 participants</li><li><strong>Gender of participants:</strong> Approx. 18,463 male; Approx. 18,438 female</li><li><strong>Educators engaged:</strong> 1,421 teachers, educators, mentors, facilitators, and trainers</li><li><strong>Activities delivered on the Code Week platform:</strong> 430 activities, workshops, trainings, festivals, coding events, and community sessions</li><li><strong>Project durations:</strong> Most projects were implemented between February and July 2026, with several extending into September 2026</li><li><strong>Projects targeting underserved groups:</strong> 23 out of 68 projects</li></ul>',
-        'overview_activity_types' => '<ul><li>Coding workshops using Scratch, ScratchJr, micro:bit, Arduino, LEGO robotics, Makey Makey, Python, and AI tools</li><li>Robotics, physical computing, sensors, IoT, and STEM laboratories</li><li>AI literacy, cybersecurity, media literacy, and responsible technology activities</li><li>3D printing, game design, creative coding, digital storytelling, and digital fabrication workshops</li><li>Hackathons, coding festivals, public exhibitions, school showcases, and community events</li><li>Teacher training, peer mentoring, family learning, and classroom integration activities</li><li>Environmental education, sustainability, cultural heritage, and community-focused STEAM activities</li><li>Inclusive initiatives for girls in STEM, displaced learners, rural communities, migrant-background students, and learners with disabilities or special educational needs</li></ul>',
-        'overview_underserved' => '<p>Projects supported underserved and underrepresented groups including girls in STEM, internally displaced learners, students in rural and low-access regions, learners with disabilities and special educational needs, migrant-background learners, and young people facing educational or livelihood barriers. Activities focused on improving digital inclusion, confidence, creativity, computational thinking, and equitable access to STEM and coding education across Europe.</p>',
+        'overview_intro' => '<ul><li><strong>Projects implemented:</strong> 70 projects, including 68 delivered through 17 hubs and two funded directly by JA Europe</li><li><strong>Countries of implementation:</strong> Bulgaria, Croatia, Cyprus, Czech Republic, France, Germany, Greece, Ireland, Italy, Latvia, Malta, North Macedonia, Poland, Romania, Slovakia, Slovenia, Spain, Türkiye, and Ukraine (19 countries)</li><li><strong>Total young people reached:</strong> 38,691 reported participants</li><li><strong>Gender of participants:</strong> Approximately 19,286 boys and young men; Approximately 19,405 girls and young women</li><li><strong>Educators engaged:</strong> 1,493 teachers, educators, mentors, facilitators, and trainers</li><li><strong>Activities registered on the Code Week platform:</strong> 512 activities, including workshops, trainings, festivals, coding events, and community sessions</li><li><strong>Project durations:</strong> Most projects were implemented between February and July 2026, with several extending into September 2026. The two projects funded directly by JA Europe ran from 29 October to 1 December 2026.</li><li><strong>Projects targeting underserved groups:</strong> 25 out of 70 projects</li></ul>',
+        'overview_activity_types' => '<ul><li>Coding workshops using Scratch, ScratchJr, micro:bit, Arduino, LEGO robotics, Makey Makey, Python, and AI tools</li><li>Robotics, physical computing, sensors, IoT, and STEM laboratories</li><li>AI literacy, cybersecurity, media literacy, and responsible technology activities</li><li>3D printing, game design, creative coding, digital storytelling, and digital fabrication workshops</li><li>Hackathons, coding festivals, public exhibitions, school showcases, and community events</li><li>Teacher training, peer mentoring, family learning, and classroom integration activities</li><li>STEM career workshops, industry-led webinars, and practical AI and coding bootcamps</li><li>Environmental education, sustainability, cultural heritage, and community-focused STEAM activities</li><li>Inclusive initiatives for girls in STEM, displaced learners, rural communities, migrant-background students, and learners with disabilities or special educational needs</li></ul>',
+        'overview_underserved' => '<p>Projects supported underserved and underrepresented groups including girls in STEM, internally displaced learners, young people in war-affected communities, students in rural and low-access regions, learners with disabilities and special educational needs, migrant-background learners, and young people facing educational or livelihood barriers. Activities focused on improving digital inclusion, confidence, creativity, computational thinking, and equitable access to STEM and coding education across Europe.</p>',
         'is_preview_mode' => true,
     ],
     'hubs' => [
@@ -1297,6 +1297,49 @@ return [
                     'image_folder' => 'Innovate4Europe',
                     'links' => [
                         'https://www.innovationlab.mk/codeweek-povik-mentori/',
+                    ],
+                ],
+            ],
+        ],
+        [
+            'title' => 'JA Europe',
+            'hub_status' => 'active',
+            'projects_funded' => 2,
+            'participants_reached' => 1790,
+            'educators_engaged' => 72,
+            'activities_on_platform' => 82,
+            'overview' => '<p><strong>Countries:</strong> Türkiye and Ukraine</p>'
+                .'<p>JA Europe directly funded two projects that expanded access to coding, AI and STEM through hands-on workshops, career exploration and free teaching resources.</p>',
+            'underserved_focus' => null,
+            'status_message' => null,
+            'image_folder' => null,
+            'projects' => [
+                [
+                    'title' => 'CODE4ALL – Inclusive AI, Coding and STEM for All',
+                    'organisation' => 'Eğitim Teknoloji ve Oyun Derneği (ETODER)',
+                    'location' => 'İzmir and teacher-led activities in four provinces, Türkiye',
+                    'participants' => '1340',
+                    'educators' => '43',
+                    'activities' => '62',
+                    'description' => '<p>CODE4ALL introduced young people to unplugged coding, robotics and AI literacy through school workshops and teacher-led lessons. The project trained 37 teachers, ran coding workshops for 55 mother–daughter pairs and provided seven partner schools with robot kits and ready-to-use lesson packs. Its bilingual resources include activities that schools can run without computers.</p>'
+                        .'<p><strong>Implementation period:</strong> 29 October to 1 December 2026</p>',
+                    'underserved_focus' => 'The project reached 715 girls and supported 62 learners with special educational needs through adapted coding activities.',
+                    'image_folder' => null,
+                    'links' => [
+                    ],
+                ],
+                [
+                    'title' => 'STEM&AI Horizons: Digital Career & Skills Navigator for Youth',
+                    'organisation' => 'NGO UBOOST (uBoost)',
+                    'location' => 'Kyiv region and Zhytomyr, with nationwide online activities, Ukraine',
+                    'participants' => '450',
+                    'educators' => '29',
+                    'activities' => '20',
+                    'description' => '<p>uBoost helped young people aged 14–24 explore STEM careers and practise algorithmic thinking, coding and AI. Ten school workshops, two practical bootcamps and eight nationwide webinars gave participants opportunities to design chatbots and build digital toolkits. Educators received free lesson materials, and webinar recordings were made available for learners to watch later.</p>'
+                        .'<p><strong>Implementation period:</strong> 29 October to 1 December 2026</p>',
+                    'underserved_focus' => 'The project reached girls and young women, vocational students and young people in war-affected communities. Of the 350 in-person participants, 112 were internally displaced.',
+                    'image_folder' => null,
+                    'links' => [
                     ],
                 ],
             ],
