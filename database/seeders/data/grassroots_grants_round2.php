@@ -1312,7 +1312,7 @@ return [
                 .'<p>JA Europe directly funded two projects that expanded access to coding, AI and STEM through hands-on workshops, career exploration and free teaching resources.</p>',
             'underserved_focus' => null,
             'status_message' => null,
-            'image_folder' => null,
+            'image_folder' => 'round-2/JA Europe',
             'projects' => [
                 [
                     'title' => 'CODE4ALL – Inclusive AI, Coding and STEM for All',
@@ -1324,7 +1324,7 @@ return [
                     'description' => '<p>CODE4ALL introduced young people to unplugged coding, robotics and AI literacy through school workshops and teacher-led lessons. The project trained 37 teachers, ran coding workshops for 55 mother–daughter pairs and provided seven partner schools with robot kits and ready-to-use lesson packs. Its bilingual resources include activities that schools can run without computers.</p>'
                         .'<p><strong>Implementation period:</strong> 29 October to 1 December 2026</p>',
                     'underserved_focus' => 'The project reached 715 girls and supported 62 learners with special educational needs through adapted coding activities.',
-                    'image_folder' => null,
+                    'image_folder' => 'CODE4ALL',
                     'links' => [
                     ],
                 ],
@@ -1338,7 +1338,7 @@ return [
                     'description' => '<p>uBoost helped young people aged 14–24 explore STEM careers and practise algorithmic thinking, coding and AI. Ten school workshops, two practical bootcamps and eight nationwide webinars gave participants opportunities to design chatbots and build digital toolkits. Educators received free lesson materials, and webinar recordings were made available for learners to watch later.</p>'
                         .'<p><strong>Implementation period:</strong> 29 October to 1 December 2026</p>',
                     'underserved_focus' => 'The project reached girls and young women, vocational students and young people in war-affected communities. Of the 350 in-person participants, 112 were internally displaced.',
-                    'image_folder' => null,
+                    'image_folder' => 'uBoost',
                     'links' => [
                     ],
                 ],
