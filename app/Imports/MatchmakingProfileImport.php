@@ -634,9 +634,17 @@ class MatchmakingProfileImport extends DefaultValueBinder implements ToModel, Wi
             'what_areas_of_digital_expertise_does_your_organisation_or_you_specialise_in',
             'What areas of digital expertise does your organisation or you specialise in?',
             'what_areas_of_digital_expertise_does_your_organisation_or_you_specialise_in ',
+            'what_is_your_area_of_expertise',
+            'What is your area of expertise',
         ]);
         if (!empty($digitalExpertiseValue)) {
-            $digitalExpertiseAreas = $this->parseArray($digitalExpertiseValue);
+            $digitalExpertiseAreas = array_values(array_filter(
+                $this->parseArray($digitalExpertiseValue),
+                static function ($item) {
+                    $normalized = mb_strtolower(trim((string) $item, " \t\n\r\0\x0B."));
+                    return $normalized !== '' && $normalized !== 'none of the above';
+                }
+            ));
         }
 
         // Parse interested in school collaboration
